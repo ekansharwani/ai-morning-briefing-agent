@@ -7,7 +7,7 @@ from weather import get_weather
 from summarizer import generate_briefing_script
 from audio import create_audio_file
 
-def run_briefing_agent(list_of_topics):
+def run_briefing_agent(list_of_topics, city):
     """
     Runs the entire agent process for a given list of topics.
     Returns the generated script and the audio file path.
@@ -23,7 +23,7 @@ def run_briefing_agent(list_of_topics):
     # 1. Gather PERSONALIZED information
     print("Fetching news and weather...")
     personalized_news = fetch_news_for_topics(gnews_api_key, list_of_topics)
-    weather = get_weather(weather_api_key)
+    weather = get_weather(weather_api_key, city)
 
     # 2. Generate the script
     print("Generating script...")

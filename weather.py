@@ -2,10 +2,9 @@
 import os
 import requests
 
-def get_weather(api_key):
-    """Gets the current weather for Kharagpur."""
-    print("Fetching weather data...")
-    city = "Kharagpur"
+def get_weather(api_key, city="Kharagpur"): # MODIFIED: Added city parameter
+    """Gets the current weather for a specified city."""
+    print(f"Fetching weather data for {city}...")
     base_url = "http://api.openweathermap.org/data/2.5/weather"
     
     params = {
@@ -24,7 +23,7 @@ def get_weather(api_key):
         
         return f"The current weather in {city} is {temp}°C with {description}."
         
-    except requests.exceptions.RequestException as e:
-        return f"Error fetching weather: {e}"
+    except requests.exceptions.RequestException:
+        return f"Could not fetch weather for {city}. Please check the city name."
     except KeyError:
         return "Error: Could not parse weather data."

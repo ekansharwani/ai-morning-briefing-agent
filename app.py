@@ -11,14 +11,16 @@ st.set_page_config(
 )
 
 st.title("📰 Your Personalized AI Morning Briefing")
+st.markdown("Catch up on the latest news, in just 2 minutes!")
 st.markdown("Enter topics you're interested in, one per line. The agent will fetch the latest news, summarize it, and generate an audio briefing just for you.")
 
 # --- User Input Section ---
-st.header("What do you want to hear about today?")
+st.header("Step 1: Enter Your Location")
+city_input = st.text_input("For which city would you like the weather?", value="Kharagpur")
 
-# Join the default topics with newlines for the text_area
+st.header("Step 2: Choose Your Topics")
 default_topics_text = "\n".join(default_topics)
-topics_input = st.text_area("Enter your topics:", value=default_topics_text, height=150)
+topics_input = st.text_area("Enter your topics (one per line):", value=default_topics_text, height=150)
 
 # --- Agent Execution ---
 if st.button("Generate My Briefing", type="primary"):
